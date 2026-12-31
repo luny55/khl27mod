@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{%- assign comma = false -%}
+{%- for asset in site.static_files -%}
+  {%- assign target = '/gallery/' | append: asset.name -%}
+  {%- if asset.path == target -%}
+    {%- if comma -%},{%- endif -%}
+    {{ asset.name | jsonify }}
+    {%- assign comma = true -%}
+  {%- endif -%}
+{%- endfor -%}
+]
